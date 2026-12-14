@@ -9,6 +9,7 @@ from pathlib import Path
 
 import cv2
 from fastapi import WebSocket
+from starlette.websockets import WebSocketDisconnect, WebSocketDisconnected
 
 from backend.app.inference import decode_image_bytes, jpeg_to_base64, run_predict
 from backend.app.model_cache import ModelCache
@@ -16,6 +17,8 @@ from backend.app.types import Detection
 
 UPLOAD_DIR = Path(__file__).resolve().parent.parent / "data" / "uploads"
 _UPLOAD_ID_HEX_RE = re.compile(r"^[0-9a-f]{32}$", re.IGNORECASE)
+
+_WEBSOCKET_GONE = (WebSocketDisconnect, WebSocketDisconnected)
 
 
 def new_upload_id() -> str:
@@ -65,19 +68,25 @@ class LiveSessionManager:
         self._lock = asyncio.Lock()
         self.busy = False
         self._stop = asyncio.Event()
+        self._owner_id: int | None = None
 
-    async def start(self) -> bool:
+    async def start(self, owner: WebSocket) -> bool:
         async with self._lock:
             if self.busy:
                 return False
             self.busy = True
+            self._owner_id = id(owner)
             self._stop.clear()
             return True
 
-    async def stop(self) -> None:
+    async def stop(self, owner: WebSocket | None = None) -> None:
         async with self._lock:
+            if owner is not None:
+                if self._owner_id is None or id(owner) != self._owner_id:
+                    return
             self._stop.set()
             self.busy = False
+            self._owner_id = None
 
     def should_stop(self) -> bool:
         return self._stop.is_set()
@@ -100,6 +109,57 @@ def _frame_payload(
     }
 
 
+async def _poll_stop_during_wait(
+    websocket: WebSocket,
+    manager: LiveSessionManager,
+    seconds: float,
+) -> bool:
+    """Wait up to `seconds`, polling for stop/disconnect. True means exit session."""
+    if seconds <= 0:
+        return manager.should_stop()
+    deadline = time.perf_counter() + seconds
+    while time.perf_counter() < deadline:
+        if manager.should_stop():
+            return True
+        remaining = deadline - time.perf_counter()
+        if remaining <= 0:
+            break
+        try:
+            msg = await asyncio.wait_for(
+                websocket.receive(), timeout=min(remaining, 0.05)
+            )
+        except TimeoutError:
+            continue
+        except _WEBSOCKET_GONE:
+            return True
+        if msg.get("type") == "websocket.disconnect":
+            return True
+        if msg.get("text"):
+            try:
+                data = json.loads(msg["text"])
+            except json.JSONDecodeError:
+                continue
+            if data.get("type") == "stop":
+                return True
+    return manager.should_stop()
+
+
+async def _send_frame(
+    websocket: WebSocket,
+    detections: list[Detection],
+    infer_ms: float,
+    jpeg: bytes,
+    fps: float,
+) -> bool:
+    try:
+        await websocket.send_json(
+            _frame_payload(detections, infer_ms, jpeg, fps)
+        )
+    except _WEBSOCKET_GONE:
+        return False
+    return True
+
+
 async def run_camera_session(
     websocket: WebSocket,
     manager: LiveSessionManager,
@@ -107,14 +167,14 @@ async def run_camera_session(
     model_name: str,
     conf: float,
 ) -> None:
-    model = cache.get(model_name)
+    model = await asyncio.to_thread(cache.get, model_name)
     latest_jpeg: bytes | None = None
     last_sent = time.perf_counter()
 
     while not manager.should_stop():
         try:
             msg = await websocket.receive()
-        except Exception:
+        except _WEBSOCKET_GONE:
             break
 
         if msg.get("type") == "websocket.disconnect":
@@ -136,6 +196,8 @@ async def run_camera_session(
                     extra = await asyncio.wait_for(websocket.receive(), timeout=0.001)
                 except TimeoutError:
                     break
+                except _WEBSOCKET_GONE:
+                    return
                 if extra.get("type") == "websocket.disconnect":
                     return
                 if extra.get("text"):
@@ -164,12 +226,14 @@ async def run_camera_session(
                 now = time.perf_counter()
                 fps = 1.0 / (now - last_sent) if now > last_sent else 0.0
                 last_sent = now
-                await websocket.send_json(
-                    _frame_payload(detections, infer_ms, jpeg, fps)
-                )
+                if not await _send_frame(websocket, detections, infer_ms, jpeg, fps):
+                    return
             except Exception as exc:  # noqa: BLE001
-                await websocket.send_json(error_payload(str(exc)))
-                await manager.stop()
+                try:
+                    await websocket.send_json(error_payload(str(exc)))
+                except _WEBSOCKET_GONE:
+                    return
+                await manager.stop(websocket)
                 return
 
 
@@ -199,13 +263,14 @@ async def run_video_session(
         return
 
     try:
-        model = cache.get(model_name)
+        model = await asyncio.to_thread(cache.get, model_name)
         fps_cap = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
-        delay = 1.0 / fps_cap if fps_cap > 0 else 1.0 / 30.0
+        frame_period = 1.0 / fps_cap if fps_cap > 0 else 1.0 / 30.0
         last_sent = time.perf_counter()
 
         while not manager.should_stop():
-            ok, frame_bgr = cap.read()
+            loop_start = time.perf_counter()
+            ok, frame_bgr = await asyncio.to_thread(cap.read)
             if not ok or frame_bgr is None:
                 break
 
@@ -219,17 +284,23 @@ async def run_video_session(
             try:
                 detections, infer_ms, jpeg = await asyncio.to_thread(_infer)
             except Exception as exc:  # noqa: BLE001
-                await websocket.send_json(error_payload(str(exc)))
-                await manager.stop()
+                try:
+                    await websocket.send_json(error_payload(str(exc)))
+                except _WEBSOCKET_GONE:
+                    return
+                await manager.stop(websocket)
                 return
 
             now = time.perf_counter()
             fps = 1.0 / (now - last_sent) if now > last_sent else 0.0
             last_sent = now
-            await websocket.send_json(
-                _frame_payload(detections, infer_ms, jpeg, fps)
-            )
-            await asyncio.sleep(delay)
+            if not await _send_frame(websocket, detections, infer_ms, jpeg, fps):
+                return
+
+            elapsed = time.perf_counter() - loop_start
+            remainder = frame_period - elapsed
+            if await _poll_stop_during_wait(websocket, manager, max(0.0, remainder)):
+                break
     finally:
         cap.release()
         try:

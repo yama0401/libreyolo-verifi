@@ -27,6 +27,38 @@ def test_live_upload_returns_id(tmp_path, monkeypatch):
     assert "upload_id" in r.json()
 
 
+def test_rejected_second_client_disconnect_keeps_first_session_busy(
+    monkeypatch_libreyolo,
+):
+    client = TestClient(app)
+    start = {
+        "type": "start",
+        "model": "LibreYOLO9t.pt",
+        "conf": 0.25,
+        "source": "camera",
+    }
+    with client.websocket_connect("/api/live") as ws1:
+        ws1.send_json(start)
+        ws1.send_bytes(_tiny_jpeg())
+        first = ws1.receive_json()
+        assert first.get("jpeg_base64")
+
+        with client.websocket_connect("/api/live") as ws2:
+            ws2.send_json(start)
+            rejected = ws2.receive_json()
+            assert rejected.get("error")
+
+        with client.websocket_connect("/api/live") as ws3:
+            ws3.send_json(start)
+            still_busy = ws3.receive_json()
+            assert still_busy.get("error")
+
+        ws1.send_bytes(_tiny_jpeg())
+        second = ws1.receive_json()
+        assert second.get("jpeg_base64")
+        ws1.send_json({"type": "stop"})
+
+
 def test_second_live_start_rejected(monkeypatch_libreyolo):
     client = TestClient(app)
     with client.websocket_connect("/api/live") as ws1:

@@ -79,7 +79,11 @@ def run_predict(
     else:
         raise ValueError("Expected HxWx3 image array")
 
-    kwargs: dict[str, object] = {"conf": conf, "iou": iou}
+    kwargs: dict[str, object] = {
+        "conf": conf,
+        "iou": iou,
+        "color_format": "rgb",
+    }
     if imgsz is not None:
         kwargs["imgsz"] = imgsz
 

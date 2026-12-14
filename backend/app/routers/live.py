@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import json
 
-from fastapi import APIRouter, File, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, File, UploadFile, WebSocket
+from starlette.websockets import WebSocketDisconnect, WebSocketDisconnected
 
 from backend.app.live_session import (
     LiveSessionManager,
@@ -17,6 +18,8 @@ from backend.app.model_cache import ModelCache
 
 router = APIRouter(prefix="/api", tags=["live"])
 
+_WEBSOCKET_GONE = (WebSocketDisconnect, WebSocketDisconnected)
+
 
 def _manager(websocket: WebSocket) -> LiveSessionManager:
     return websocket.app.state.live_manager
@@ -24,6 +27,15 @@ def _manager(websocket: WebSocket) -> LiveSessionManager:
 
 def _cache(websocket: WebSocket) -> ModelCache:
     return websocket.app.state.cache
+
+
+async def _send_json(websocket: WebSocket, payload: dict) -> bool:
+    """Send JSON; return False if the socket is already closed."""
+    try:
+        await websocket.send_json(payload)
+    except _WEBSOCKET_GONE:
+        return False
+    return True
 
 
 @router.post("/live/upload")
@@ -45,7 +57,7 @@ async def live_websocket(websocket: WebSocket) -> None:
         while True:
             try:
                 message = await websocket.receive()
-            except WebSocketDisconnect:
+            except _WEBSOCKET_GONE:
                 break
 
             if message.get("type") == "websocket.disconnect":
@@ -57,18 +69,21 @@ async def live_websocket(websocket: WebSocket) -> None:
             try:
                 data = json.loads(message["text"])
             except json.JSONDecodeError:
-                await websocket.send_json({"error": "Invalid JSON message"})
+                if not await _send_json(websocket, {"error": "Invalid JSON message"}):
+                    break
                 continue
 
             if data.get("type") != "start":
                 if data.get("type") == "stop":
-                    await manager.stop()
+                    await manager.stop(websocket)
                 continue
 
-            if not await manager.start():
-                await websocket.send_json(
+            if not await manager.start(websocket):
+                if not await _send_json(
+                    websocket,
                     {"error": "Live session already active"},
-                )
+                ):
+                    break
                 continue
 
             model_name = data.get("model")
@@ -96,9 +111,12 @@ async def live_websocket(websocket: WebSocket) -> None:
                     )
                 else:
                     raise ValueError(f"Unknown source: {source!r}")
+            except _WEBSOCKET_GONE:
+                break
             except Exception as exc:  # noqa: BLE001
-                await websocket.send_json(error_payload(str(exc)))
+                if not await _send_json(websocket, error_payload(str(exc))):
+                    break
             finally:
-                await manager.stop()
+                await manager.stop(websocket)
     finally:
-        await manager.stop()
+        await manager.stop(websocket)

@@ -32,6 +32,9 @@ export function ModelPicker({ presets, selected, onChange, disabled = false }: M
     setCustomId('')
   }
 
+  const presetIdSet = new Set(presets.map((p) => p.id))
+  const customSelected = selected.filter((id) => !presetIdSet.has(id))
+
   return (
     <div
       className="rounded-lg border p-4"
@@ -63,6 +66,33 @@ export function ModelPicker({ presets, selected, onChange, disabled = false }: M
           </label>
         ))}
       </div>
+      {customSelected.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-2 border-t pt-3" style={{ borderColor: 'var(--panel-border)' }}>
+          {customSelected.map((id) => (
+            <li key={id}>
+              <span
+                className="inline-flex items-center gap-1 rounded-full border px-2 py-1 text-xs"
+                style={{
+                  borderColor: 'var(--panel-border)',
+                  fontFamily: 'var(--font-mono)',
+                }}
+              >
+                {id}
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => toggle(id)}
+                  className="rounded px-1 leading-none transition-opacity hover:opacity-80 disabled:opacity-40"
+                  style={{ color: 'var(--text-muted)' }}
+                  aria-label={`${id} を選択解除`}
+                >
+                  ×
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="mt-3 flex gap-2 border-t pt-3" style={{ borderColor: 'var(--panel-border)' }}>
         <input
           type="text"
