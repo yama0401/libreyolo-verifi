@@ -5,24 +5,27 @@ export interface ModelPickerProps {
   presets: Preset[]
   selected: string[]
   onChange: (selected: string[]) => void
+  disabled?: boolean
 }
 
-export function ModelPicker({ presets, selected, onChange }: ModelPickerProps) {
+export function ModelPicker({ presets, selected, onChange, disabled = false }: ModelPickerProps) {
   const [customId, setCustomId] = useState('')
   const listId = useId()
 
   const toggle = useCallback(
     (id: string) => {
+      if (disabled) return
       if (selected.includes(id)) {
         onChange(selected.filter((s) => s !== id))
       } else {
         onChange([...selected, id])
       }
     },
-    [selected, onChange],
+    [disabled, selected, onChange],
   )
 
   const addCustom = () => {
+    if (disabled) return
     const trimmed = customId.trim()
     if (!trimmed || selected.includes(trimmed)) return
     onChange([...selected, trimmed])
@@ -49,6 +52,7 @@ export function ModelPicker({ presets, selected, onChange }: ModelPickerProps) {
             <input
               type="checkbox"
               checked={selected.includes(p.id)}
+              disabled={disabled}
               onChange={() => toggle(p.id)}
               className="accent-teal-500"
             />
@@ -63,6 +67,7 @@ export function ModelPicker({ presets, selected, onChange }: ModelPickerProps) {
         <input
           type="text"
           value={customId}
+          disabled={disabled}
           onChange={(e) => setCustomId(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addCustom()}
           placeholder="カスタムチェックポイント ID"
@@ -76,8 +81,9 @@ export function ModelPicker({ presets, selected, onChange }: ModelPickerProps) {
         />
         <button
           type="button"
+          disabled={disabled}
           onClick={addCustom}
-          className="rounded px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90"
+          className="rounded px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90 disabled:opacity-40"
           style={{ background: 'var(--accent-dim)', color: 'var(--bg)' }}
         >
           追加

@@ -194,7 +194,9 @@ export function LivePage({ presets }: LivePageProps) {
       }
 
       ws.onclose = () => {
-        setRunState('idle')
+        setRunState((prev) =>
+          prev === 'starting' || prev === 'running' ? 'idle' : prev,
+        )
         cleanup()
       }
 
@@ -236,7 +238,12 @@ export function LivePage({ presets }: LivePageProps) {
 
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         <aside className="space-y-4">
-          <ModelPicker presets={presets} selected={selected} onChange={setSelected} />
+          <ModelPicker
+            presets={presets}
+            selected={selected}
+            onChange={setSelected}
+            disabled={busy}
+          />
           <fieldset className="space-y-2 text-sm" style={{ color: 'var(--text-muted)' }}>
             <legend className="font-medium">入力ソース</legend>
             <label className="flex cursor-pointer items-center gap-2">
