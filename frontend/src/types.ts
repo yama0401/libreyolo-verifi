@@ -33,3 +33,12 @@ export interface SmokeResult {
   num_detections: number
   error: string | null
 }
+
+export interface LiveFramePayload {
+  jpeg_base64: string | null
+  inference_ms: number | null
+  fps: number
+  num_detections: number
+  detections: Detection[]
+  error?: string
+}

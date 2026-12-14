@@ -116,11 +116,11 @@ export function SmokePage({ presets }: SmokePageProps) {
                     <th className="p-3 font-medium">モデル</th>
                     <th className="p-3 font-medium">ロード</th>
                     <th className="p-3 font-medium font-mono" style={{ fontFamily: 'var(--font-mono)' }}>
-                      load ms
+                      ロード ms
                     </th>
                     <th className="p-3 font-medium">推論</th>
                     <th className="p-3 font-medium font-mono" style={{ fontFamily: 'var(--font-mono)' }}>
-                      infer ms
+                      推論 ms
                     </th>
                     <th className="p-3 font-medium">検出数</th>
                     <th className="p-3 font-medium">詳細</th>

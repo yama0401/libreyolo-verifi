@@ -42,3 +42,17 @@ export async function smoke(
   if (!r.ok) throw new Error(await r.text())
   return r.json()
 }
+
+/** WebSocket URL for live inference (via Vite / reverse-proxy host). */
+export function liveWebSocketUrl(): string {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws'
+  return `${proto}://${location.host}/api/live`
+}
+
+export async function uploadLiveVideo(video: File): Promise<{ upload_id: string }> {
+  const fd = new FormData()
+  fd.append('video', video)
+  const r = await fetch('/api/live/upload', { method: 'POST', body: fd })
+  if (!r.ok) throw new Error(await r.text())
+  return r.json()
+}

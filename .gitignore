@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-ssr/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Model weights and uploaded media
+weights/
+*.pt
+backend/data/uploads/
+
+.DS_Store
+*.log

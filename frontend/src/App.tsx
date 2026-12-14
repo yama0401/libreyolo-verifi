@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { fetchModels } from './api'
 import { ComparePage } from './pages/ComparePage'
+import { LivePage } from './pages/LivePage'
 import { SmokePage } from './pages/SmokePage'
 import type { Preset } from './types'
 
-type Tab = 'compare' | 'smoke'
+type Tab = 'compare' | 'smoke' | 'live'
 
 function App() {
   const [tab, setTab] = useState<Tab>('compare')
@@ -47,7 +48,7 @@ function App() {
           LibreYOLO <span style={{ color: 'var(--accent)' }}>Verifier</span>
         </h1>
         <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
-          モデル比較とスモークテスト — 産業ラボ向け検証 UI
+          モデル比較・スモークテスト・ライブ検証 — 産業ラボ向け UI
         </p>
         {device && (
           <p
@@ -66,6 +67,9 @@ function App() {
         <button type="button" role="tab" aria-selected={tab === 'smoke'} className={tabClass('smoke')} onClick={() => setTab('smoke')}>
           スモークテスト
         </button>
+        <button type="button" role="tab" aria-selected={tab === 'live'} className={tabClass('live')} onClick={() => setTab('live')}>
+          ライブ
+        </button>
       </nav>
 
       {loading && <p style={{ color: 'var(--accent)' }}>モデル一覧を取得中…</p>}
@@ -78,7 +82,9 @@ function App() {
 
       {!loading && !bootError && (
         <main key={tab} className="animate-fade-in">
-          {tab === 'compare' ? <ComparePage presets={presets} /> : <SmokePage presets={presets} />}
+          {tab === 'compare' && <ComparePage presets={presets} />}
+          {tab === 'smoke' && <SmokePage presets={presets} />}
+          {tab === 'live' && <LivePage presets={presets} />}
         </main>
       )}
     </div>
