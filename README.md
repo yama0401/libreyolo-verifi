@@ -8,7 +8,7 @@ Stack: FastAPI backend + Vite/React frontend (no Next.js). Japanese lab-style UI
 
 | Tab | Purpose |
 |-----|---------|
-| **比較 (Compare)** | Upload an image; run multiple presets in parallel; view annotated JPEGs, timings, and detections. |
+| **比較 (Compare)** | Upload an image; run selected presets one after another; view annotated JPEGs, timings, and detections. |
 | **スモークテスト (Smoke)** | Load + infer each selected model (default sample image or optional upload); tabular pass/fail. |
 | **ライブ (Live)** | Webcam (client JPEG over WebSocket) or uploaded video (server-driven frames); one live session at a time. |
 
@@ -55,6 +55,15 @@ Open `http://127.0.0.1:5177`. Vite proxies `/api` (including WebSocket `/api/liv
 chmod +x scripts/dev.sh
 ./scripts/dev.sh
 ```
+
+## Single process (API + built UI)
+
+```bash
+cd frontend && npm run build
+cd ../backend && uvicorn backend.app.main:app --host 127.0.0.1 --port 8765
+```
+
+Open `http://127.0.0.1:8765`. The API and SPA share one origin (needed for Live WebSocket without the Vite proxy).
 
 ## Tests
 
