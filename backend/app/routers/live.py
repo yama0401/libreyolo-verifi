@@ -7,6 +7,7 @@ from fastapi import APIRouter, File, UploadFile, WebSocket, WebSocketDisconnect
 from backend.app.live_session import (
     LiveSessionManager,
     ensure_upload_dir,
+    error_payload,
     new_upload_id,
     run_camera_session,
     run_video_session,
@@ -96,16 +97,7 @@ async def live_websocket(websocket: WebSocket) -> None:
                 else:
                     raise ValueError(f"Unknown source: {source!r}")
             except Exception as exc:  # noqa: BLE001
-                await websocket.send_json(
-                    {
-                        "jpeg_base64": None,
-                        "inference_ms": None,
-                        "fps": 0.0,
-                        "num_detections": 0,
-                        "detections": [],
-                        "error": str(exc),
-                    }
-                )
+                await websocket.send_json(error_payload(str(exc)))
             finally:
                 await manager.stop()
     finally:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 import uuid
 from pathlib import Path
@@ -14,14 +15,45 @@ from backend.app.model_cache import ModelCache
 from backend.app.types import Detection
 
 UPLOAD_DIR = Path(__file__).resolve().parent.parent / "data" / "uploads"
+_UPLOAD_ID_HEX_RE = re.compile(r"^[0-9a-f]{32}$", re.IGNORECASE)
 
 
 def new_upload_id() -> str:
     return uuid.uuid4().hex
 
 
+def _normalized_upload_id(upload_id: str) -> str:
+    if _UPLOAD_ID_HEX_RE.fullmatch(upload_id):
+        return upload_id.lower()
+    try:
+        return uuid.UUID(upload_id).hex
+    except ValueError as exc:
+        raise ValueError(f"Invalid upload_id: {upload_id!r}") from exc
+
+
 def upload_path(upload_id: str) -> Path:
-    return UPLOAD_DIR / f"{upload_id}.mp4"
+    if not isinstance(upload_id, str) or not upload_id.strip():
+        raise ValueError(f"Invalid upload_id: {upload_id!r}")
+    try:
+        stem = _normalized_upload_id(upload_id)
+    except ValueError:
+        raise ValueError(f"Invalid upload_id: {upload_id!r}") from None
+    path = (UPLOAD_DIR / f"{stem}.mp4").resolve()
+    root = UPLOAD_DIR.resolve()
+    if not path.is_relative_to(root):
+        raise ValueError(f"Invalid upload_id: {upload_id!r}")
+    return path
+
+
+def error_payload(error: str) -> dict:
+    return {
+        "jpeg_base64": None,
+        "inference_ms": None,
+        "fps": 0.0,
+        "num_detections": 0,
+        "detections": [],
+        "error": error,
+    }
 
 
 def ensure_upload_dir() -> None:
@@ -136,16 +168,7 @@ async def run_camera_session(
                     _frame_payload(detections, infer_ms, jpeg, fps)
                 )
             except Exception as exc:  # noqa: BLE001
-                await websocket.send_json(
-                    {
-                        "jpeg_base64": None,
-                        "inference_ms": None,
-                        "fps": 0.0,
-                        "num_detections": 0,
-                        "detections": [],
-                        "error": str(exc),
-                    }
-                )
+                await websocket.send_json(error_payload(str(exc)))
                 await manager.stop()
                 return
 
@@ -158,14 +181,21 @@ async def run_video_session(
     conf: float,
     upload_id: str,
 ) -> None:
-    path = upload_path(upload_id)
+    try:
+        path = upload_path(upload_id)
+    except ValueError as exc:
+        await websocket.send_json(error_payload(str(exc)))
+        return
+
     if not path.is_file():
-        await websocket.send_json({"error": f"Upload not found: {upload_id}"})
+        await websocket.send_json(
+            error_payload(f"Upload not found: {upload_id}")
+        )
         return
 
     cap = cv2.VideoCapture(str(path))
     if not cap.isOpened():
-        await websocket.send_json({"error": "Could not open video"})
+        await websocket.send_json(error_payload("Could not open video"))
         return
 
     try:
@@ -189,16 +219,7 @@ async def run_video_session(
             try:
                 detections, infer_ms, jpeg = await asyncio.to_thread(_infer)
             except Exception as exc:  # noqa: BLE001
-                await websocket.send_json(
-                    {
-                        "jpeg_base64": None,
-                        "inference_ms": None,
-                        "fps": 0.0,
-                        "num_detections": 0,
-                        "detections": [],
-                        "error": str(exc),
-                    }
-                )
+                await websocket.send_json(error_payload(str(exc)))
                 await manager.stop()
                 return
 

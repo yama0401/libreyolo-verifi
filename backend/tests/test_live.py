@@ -100,6 +100,24 @@ class _FakeVideoCapture:
         pass
 
 
+def test_video_rejects_path_traversal_upload_id(monkeypatch_libreyolo):
+    client = TestClient(app)
+    with client.websocket_connect("/api/live") as ws:
+        ws.send_json(
+            {
+                "type": "start",
+                "model": "LibreYOLO9t.pt",
+                "conf": 0.25,
+                "source": "video",
+                "upload_id": "../etc/passwd",
+            }
+        )
+        msg = ws.receive_json()
+        assert "Invalid upload_id" in msg.get("error", "")
+        assert msg.get("num_detections") == 0
+        assert msg.get("detections") == []
+
+
 def test_video_source_runs_frames(monkeypatch_libreyolo, monkeypatch):
     monkeypatch.setattr(
         "backend.app.live_session.cv2.VideoCapture", _FakeVideoCapture
