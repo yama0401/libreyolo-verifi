@@ -72,14 +72,14 @@ FastAPI
 
 Default presets cover Core detection families. The UI preselects a CPU-friendly starter: `LibreYOLO9t.pt`.
 
-Initial preset checkpoints (exact ids may track LibreYOLO naming):
+Initial preset checkpoints (verified against LibreYOLO model docs):
 
 - `LibreYOLO9t.pt`, `LibreYOLO9s.pt`
 - `LibreRFDETRn.pt` (may require `libreyolo[rfdetr]`)
 - `LibreDFINEn.pt`, `LibreDEIMn.pt`
-- `LibreEdgeCrafters.pt`, `LibreRTDETRr18.pt`
-- `LibreNASS.pt`, `LibreYOLOXn.pt`, `LibreYOLO7b.pt`
-- `LibreRTMDett.pt`, `LibrePicoDets.pt`
+- `LibreECs.pt`, `LibreRTDETRr18.pt`
+- `LibreYOLONASs.pt`, `LibreYOLOXn.pt`, `LibreYOLO7b.pt`
+- `LibreRTMDett.pt`, `LibrePICODETs.pt`
 
 UI also accepts arbitrary checkpoint strings. Weights download on first use via LibreYOLO and stay in the local cache. Unknown or mistyped names fail per-model with a clear error.
 
