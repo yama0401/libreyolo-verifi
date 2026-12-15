@@ -23,6 +23,7 @@ def compare(
     conf: float = Form(0.25),
     iou: float = Form(0.45),
     imgsz: int | None = Form(None),
+    max_det: int | None = Form(None),
 ) -> dict[str, list[CompareResult]]:
     cache = _cache(request)
     model_ids: list[str] = json.loads(models)
@@ -33,7 +34,12 @@ def compare(
         try:
             model = cache.get(checkpoint)
             detections, infer_ms, jpeg = run_predict(
-                model, image_rgb, conf, iou, imgsz=imgsz
+                model,
+                image_rgb,
+                conf,
+                iou,
+                imgsz=imgsz,
+                max_det=max_det,
             )
             results.append(
                 CompareResult(

@@ -88,6 +88,11 @@ async def live_websocket(websocket: WebSocket) -> None:
 
             model_name = data.get("model")
             conf = float(data.get("conf", 0.25))
+            iou = float(data.get("iou", 0.45))
+            imgsz_raw = data.get("imgsz")
+            imgsz = int(imgsz_raw) if imgsz_raw not in (None, "") else None
+            max_det_raw = data.get("max_det")
+            max_det = int(max_det_raw) if max_det_raw not in (None, "") else None
             source = data.get("source")
 
             try:
@@ -95,7 +100,14 @@ async def live_websocket(websocket: WebSocket) -> None:
                     raise ValueError("model is required")
                 if source == "camera":
                     await run_camera_session(
-                        websocket, manager, cache, model_name, conf
+                        websocket,
+                        manager,
+                        cache,
+                        model_name,
+                        conf,
+                        iou=iou,
+                        imgsz=imgsz,
+                        max_det=max_det,
                     )
                 elif source == "video":
                     upload_id = data.get("upload_id")
@@ -108,6 +120,9 @@ async def live_websocket(websocket: WebSocket) -> None:
                         model_name,
                         conf,
                         upload_id,
+                        iou=iou,
+                        imgsz=imgsz,
+                        max_det=max_det,
                     )
                 else:
                     raise ValueError(f"Unknown source: {source!r}")

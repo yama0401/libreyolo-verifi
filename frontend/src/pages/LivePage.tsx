@@ -1,15 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { liveWebSocketUrl, uploadLiveVideo } from '../api'
+import { InferParamsPanel } from '../components/InferParamsPanel'
+import { LiveStreamParamsPanel } from '../components/LiveStreamParamsPanel'
 import { MetricsBar } from '../components/MetricsBar'
 import { ModelPicker } from '../components/ModelPicker'
-import type { LiveFramePayload, Preset } from '../types'
+import type {
+  InferParams,
+  LiveFramePayload,
+  LiveStreamParams,
+  Preset,
+} from '../types'
+import { DEFAULT_INFER_PARAMS, DEFAULT_LIVE_STREAM_PARAMS } from '../types'
 
 type SourceMode = 'camera' | 'video'
 type RunState = 'idle' | 'starting' | 'running' | 'error'
 
-const SEND_INTERVAL_MS = 80
 const JPEG_QUALITY = 0.75
-const MAX_FRAME_WIDTH = 640
 
 interface LivePageProps {
   presets: Preset[]
@@ -18,7 +24,10 @@ interface LivePageProps {
 export function LivePage({ presets }: LivePageProps) {
   const defaultModel = presets.find((p) => p.default)?.id ?? presets[0]?.id ?? ''
   const [selected, setSelected] = useState<string[]>(defaultModel ? [defaultModel] : [])
-  const [conf, setConf] = useState(0.25)
+  const [params, setParams] = useState<InferParams>(DEFAULT_INFER_PARAMS)
+  const [streamParams, setStreamParams] = useState<LiveStreamParams>(
+    DEFAULT_LIVE_STREAM_PARAMS,
+  )
   const [source, setSource] = useState<SourceMode>('camera')
   const [videoFile, setVideoFile] = useState<File | null>(null)
   const [runState, setRunState] = useState<RunState>('idle')
@@ -34,6 +43,8 @@ export function LivePage({ presets }: LivePageProps) {
   const streamRef = useRef<MediaStream | null>(null)
   const sendTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const sendInFlightRef = useRef(false)
+  const streamParamsRef = useRef(streamParams)
+  streamParamsRef.current = streamParams
 
   const model = selected[0] ?? ''
 
@@ -97,7 +108,8 @@ export function LivePage({ presets }: LivePageProps) {
       const vh = video.videoHeight
       if (!vw || !vh) return
 
-      const scale = Math.min(1, MAX_FRAME_WIDTH / vw)
+      const maxW = streamParamsRef.current.maxFrameWidth
+      const scale = Math.min(1, maxW / vw)
       const w = Math.round(vw * scale)
       const h = Math.round(vh * scale)
       canvas.width = w
@@ -119,7 +131,8 @@ export function LivePage({ presets }: LivePageProps) {
       )
     }
 
-    sendTimerRef.current = setInterval(pump, SEND_INTERVAL_MS)
+    const intervalMs = Math.max(33, Math.round(1000 / streamParamsRef.current.sendFps))
+    sendTimerRef.current = setInterval(pump, intervalMs)
   }, [])
 
   const startSession = async () => {
@@ -203,8 +216,13 @@ export function LivePage({ presets }: LivePageProps) {
       const startPayload: Record<string, unknown> = {
         type: 'start',
         model,
-        conf,
+        conf: params.conf,
+        iou: params.iou,
+        max_det: params.maxDet,
         source,
+      }
+      if (params.imgsz != null) {
+        startPayload.imgsz = params.imgsz
       }
       if (source === 'video' && uploadId) {
         startPayload.upload_id = uploadId
@@ -236,7 +254,7 @@ export function LivePage({ presets }: LivePageProps) {
         カメラまたは動画でリアルタイム検出を確認します。同時に1セッションのみ実行できます。
       </p>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <aside className="space-y-4">
           <ModelPicker
             presets={presets}
@@ -281,22 +299,14 @@ export function LivePage({ presets }: LivePageProps) {
               />
             </label>
           )}
-          <label className="block text-sm" style={{ color: 'var(--text-muted)' }}>
-            信頼度しきい値
-            <input
-              type="range"
-              min={0.05}
-              max={0.95}
-              step={0.05}
-              value={conf}
+          <InferParamsPanel value={params} onChange={setParams} disabled={busy} />
+          {source === 'camera' && (
+            <LiveStreamParamsPanel
+              value={streamParams}
+              onChange={setStreamParams}
               disabled={busy}
-              onChange={(e) => setConf(Number(e.target.value))}
-              className="mt-1 w-full accent-teal-500"
             />
-            <span className="font-mono text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
-              {conf.toFixed(2)}
-            </span>
-          </label>
+          )}
           {selected.length > 1 && (
             <p className="text-xs" style={{ color: 'var(--danger)' }}>
               ライブでは先頭のモデル ({model}) のみ使用します。

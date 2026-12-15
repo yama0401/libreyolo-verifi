@@ -166,6 +166,10 @@ async def run_camera_session(
     cache: ModelCache,
     model_name: str,
     conf: float,
+    *,
+    iou: float = 0.45,
+    imgsz: int | None = None,
+    max_det: int | None = None,
 ) -> None:
     model = await asyncio.to_thread(cache.get, model_name)
     latest_jpeg: bytes | None = None
@@ -220,7 +224,14 @@ async def run_camera_session(
 
                 def _infer() -> tuple[list[Detection], float, bytes]:
                     image_rgb = decode_image_bytes(frame_bytes)
-                    return run_predict(model, image_rgb, conf, 0.45)
+                    return run_predict(
+                        model,
+                        image_rgb,
+                        conf,
+                        iou,
+                        imgsz=imgsz,
+                        max_det=max_det,
+                    )
 
                 detections, infer_ms, jpeg = await asyncio.to_thread(_infer)
                 now = time.perf_counter()
@@ -244,6 +255,10 @@ async def run_video_session(
     model_name: str,
     conf: float,
     upload_id: str,
+    *,
+    iou: float = 0.45,
+    imgsz: int | None = None,
+    max_det: int | None = None,
 ) -> None:
     try:
         path = upload_path(upload_id)
@@ -279,7 +294,14 @@ async def run_video_session(
             def _infer(
                 rgb: object = frame_rgb,
             ) -> tuple[list[Detection], float, bytes]:
-                return run_predict(model, rgb, conf, 0.45)  # type: ignore[arg-type]
+                return run_predict(
+                    model,
+                    rgb,  # type: ignore[arg-type]
+                    conf,
+                    iou,
+                    imgsz=imgsz,
+                    max_det=max_det,
+                )
 
             try:
                 detections, infer_ms, jpeg = await asyncio.to_thread(_infer)

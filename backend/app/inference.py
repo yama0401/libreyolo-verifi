@@ -70,6 +70,7 @@ def run_predict(
     iou: float,
     *,
     imgsz: int | None = None,
+    max_det: int | None = None,
 ) -> tuple[list[Detection], float, bytes]:
     image = image_bgr_or_rgb
     if image.ndim == 3 and image.shape[-1] == 3:
@@ -86,6 +87,8 @@ def run_predict(
     }
     if imgsz is not None:
         kwargs["imgsz"] = imgsz
+    if max_det is not None:
+        kwargs["max_det"] = max_det
 
     t0 = time.perf_counter()
     out = model(image_rgb, **kwargs)

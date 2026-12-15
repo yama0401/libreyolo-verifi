@@ -1,4 +1,4 @@
-import type { CompareResult, ModelsResponse, SmokeResult } from './types'
+import type { CompareResult, InferParams, ModelsResponse, SmokeResult } from './types'
 
 export async function fetchModels(): Promise<ModelsResponse> {
   const r = await fetch('/api/models')
@@ -6,15 +6,22 @@ export async function fetchModels(): Promise<ModelsResponse> {
   return r.json()
 }
 
+function appendInferParams(fd: FormData, params: InferParams) {
+  fd.append('conf', String(params.conf))
+  fd.append('iou', String(params.iou))
+  if (params.imgsz != null) fd.append('imgsz', String(params.imgsz))
+  fd.append('max_det', String(params.maxDet))
+}
+
 export async function compare(
   image: File,
   models: string[],
-  conf: number,
+  params: InferParams,
 ): Promise<{ results: CompareResult[] }> {
   const fd = new FormData()
   fd.append('image', image)
   fd.append('models', JSON.stringify(models))
-  fd.append('conf', String(conf))
+  appendInferParams(fd, params)
   const r = await fetch('/api/compare', { method: 'POST', body: fd })
   if (!r.ok) throw new Error(await r.text())
   return r.json()
@@ -22,13 +29,13 @@ export async function compare(
 
 export async function smoke(
   models: string[],
-  conf: number,
+  params: InferParams,
   image?: File,
 ): Promise<{ results: SmokeResult[] }> {
   if (image) {
     const fd = new FormData()
     fd.append('models', JSON.stringify(models))
-    fd.append('conf', String(conf))
+    appendInferParams(fd, params)
     fd.append('image', image)
     const r = await fetch('/api/smoke', { method: 'POST', body: fd })
     if (!r.ok) throw new Error(await r.text())
@@ -37,7 +44,13 @@ export async function smoke(
   const r = await fetch('/api/smoke', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ models, conf }),
+    body: JSON.stringify({
+      models,
+      conf: params.conf,
+      iou: params.iou,
+      imgsz: params.imgsz,
+      max_det: params.maxDet,
+    }),
   })
   if (!r.ok) throw new Error(await r.text())
   return r.json()

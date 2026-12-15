@@ -1,9 +1,11 @@
 import { useCallback, useState } from 'react'
 import { compare } from '../api'
 import { DetectionTable } from '../components/DetectionTable'
+import { InferParamsPanel } from '../components/InferParamsPanel'
 import { MetricsBar } from '../components/MetricsBar'
 import { ModelPicker } from '../components/ModelPicker'
-import type { CompareResult, Preset } from '../types'
+import type { CompareResult, InferParams, Preset } from '../types'
+import { DEFAULT_INFER_PARAMS } from '../types'
 
 type PageState = 'empty' | 'loading' | 'error' | 'results'
 
@@ -14,7 +16,7 @@ interface ComparePageProps {
 export function ComparePage({ presets }: ComparePageProps) {
   const defaultSelected = presets.filter((p) => p.default).map((p) => p.id)
   const [selected, setSelected] = useState<string[]>(defaultSelected)
-  const [conf, setConf] = useState(0.25)
+  const [params, setParams] = useState<InferParams>(DEFAULT_INFER_PARAMS)
   const [image, setImage] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [state, setState] = useState<PageState>('empty')
@@ -34,7 +36,7 @@ export function ComparePage({ presets }: ComparePageProps) {
     setState('loading')
     setErrorMsg('')
     try {
-      const data = await compare(image, selected, conf)
+      const data = await compare(image, selected, params)
       setResults(data.results)
       setState('results')
     } catch (e) {
@@ -45,24 +47,10 @@ export function ComparePage({ presets }: ComparePageProps) {
 
   return (
     <div className="animate-fade-in space-y-6">
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <aside className="space-y-4">
           <ModelPicker presets={presets} selected={selected} onChange={setSelected} />
-          <label className="block text-sm" style={{ color: 'var(--text-muted)' }}>
-            信頼度しきい値
-            <input
-              type="range"
-              min={0.05}
-              max={0.95}
-              step={0.05}
-              value={conf}
-              onChange={(e) => setConf(Number(e.target.value))}
-              className="mt-1 w-full accent-teal-500"
-            />
-            <span className="font-mono text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
-              {conf.toFixed(2)}
-            </span>
-          </label>
+          <InferParamsPanel value={params} onChange={setParams} />
         </aside>
 
         <div className="space-y-4">

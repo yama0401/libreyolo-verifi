@@ -20,6 +20,9 @@ def _cache(request: Request) -> ModelCache:
 class SmokeJsonBody(BaseModel):
     models: list[str]
     conf: float = 0.25
+    iou: float = 0.45
+    imgsz: int | None = None
+    max_det: int | None = None
 
 
 def _smoke_one_model(
@@ -27,6 +30,9 @@ def _smoke_one_model(
     checkpoint: str,
     image_rgb,
     confidence: float,
+    iou: float,
+    imgsz: int | None,
+    max_det: int | None,
 ) -> SmokeResult:
     load_ok = False
     infer_ok = False
@@ -37,7 +43,14 @@ def _smoke_one_model(
     try:
         model, load_ms = cache.get_with_timing(checkpoint)
         load_ok = True
-        detections, infer_ms, _ = run_predict(model, image_rgb, confidence, 0.45)
+        detections, infer_ms, _ = run_predict(
+            model,
+            image_rgb,
+            confidence,
+            iou,
+            imgsz=imgsz,
+            max_det=max_det,
+        )
         infer_ok = True
         num_detections = len(detections)
     except Exception as exc:  # noqa: BLE001 — per-model isolation
@@ -54,6 +67,12 @@ def _smoke_one_model(
     )
 
 
+def _optional_int(raw: object) -> int | None:
+    if raw is None or raw == "":
+        return None
+    return int(str(raw))
+
+
 @router.post("/smoke")
 async def smoke(request: Request) -> dict[str, list[SmokeResult]]:
     cache = _cache(request)
@@ -63,6 +82,9 @@ async def smoke(request: Request) -> dict[str, list[SmokeResult]]:
         payload = SmokeJsonBody.model_validate(await request.json())
         model_ids = payload.models
         confidence = payload.conf
+        iou = payload.iou
+        imgsz = payload.imgsz
+        max_det = payload.max_det
         image_rgb = sample_image_rgb()
     else:
         form = await request.form()
@@ -73,6 +95,10 @@ async def smoke(request: Request) -> dict[str, list[SmokeResult]]:
         model_ids = json.loads(models_text)
         conf_raw = form.get("conf")
         confidence = float(conf_raw) if conf_raw is not None else 0.25
+        iou_raw = form.get("iou")
+        iou = float(iou_raw) if iou_raw is not None else 0.45
+        imgsz = _optional_int(form.get("imgsz"))
+        max_det = _optional_int(form.get("max_det"))
         upload = form.get("image")
         if upload is not None and hasattr(upload, "read"):
             image_rgb = decode_image_bytes(await upload.read())
@@ -82,7 +108,14 @@ async def smoke(request: Request) -> dict[str, list[SmokeResult]]:
     results: list[SmokeResult] = []
     for checkpoint in model_ids:
         result = await asyncio.to_thread(
-            _smoke_one_model, cache, checkpoint, image_rgb, confidence
+            _smoke_one_model,
+            cache,
+            checkpoint,
+            image_rgb,
+            confidence,
+            iou,
+            imgsz,
+            max_det,
         )
         results.append(result)
 

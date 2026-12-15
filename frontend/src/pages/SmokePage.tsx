@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { smoke } from '../api'
+import { InferParamsPanel } from '../components/InferParamsPanel'
 import { ModelPicker } from '../components/ModelPicker'
-import type { Preset, SmokeResult } from '../types'
+import type { InferParams, Preset, SmokeResult } from '../types'
+import { DEFAULT_INFER_PARAMS } from '../types'
 
 type PageState = 'idle' | 'loading' | 'error' | 'done'
 
@@ -25,7 +27,7 @@ function msCell(v: number | null) {
 export function SmokePage({ presets }: SmokePageProps) {
   const defaultSelected = presets.filter((p) => p.default).map((p) => p.id)
   const [selected, setSelected] = useState<string[]>(defaultSelected)
-  const [conf, setConf] = useState(0.25)
+  const [params, setParams] = useState<InferParams>(DEFAULT_INFER_PARAMS)
   const [optionalImage, setOptionalImage] = useState<File | null>(null)
   const [state, setState] = useState<PageState>('idle')
   const [errorMsg, setErrorMsg] = useState('')
@@ -36,7 +38,7 @@ export function SmokePage({ presets }: SmokePageProps) {
     setState('loading')
     setErrorMsg('')
     try {
-      const data = await smoke(selected, conf, optionalImage ?? undefined)
+      const data = await smoke(selected, params, optionalImage ?? undefined)
       setResults(data.results)
       setState('done')
     } catch (e) {
@@ -51,24 +53,10 @@ export function SmokePage({ presets }: SmokePageProps) {
         各モデルのロードと推論を簡易確認します。画像を指定しない場合はサンプル画像を使用します。
       </p>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <aside className="space-y-4">
           <ModelPicker presets={presets} selected={selected} onChange={setSelected} />
-          <label className="block text-sm" style={{ color: 'var(--text-muted)' }}>
-            信頼度しきい値
-            <input
-              type="range"
-              min={0.05}
-              max={0.95}
-              step={0.05}
-              value={conf}
-              onChange={(e) => setConf(Number(e.target.value))}
-              className="mt-1 w-full accent-teal-500"
-            />
-            <span className="font-mono text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
-              {conf.toFixed(2)}
-            </span>
-          </label>
+          <InferParamsPanel value={params} onChange={setParams} />
           <label className="block text-sm" style={{ color: 'var(--text-muted)' }}>
             画像（任意）
             <input
