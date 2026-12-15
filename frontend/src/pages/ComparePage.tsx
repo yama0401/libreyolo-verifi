@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react'
 import { compare } from '../api'
-import { DetectionTable } from '../components/DetectionTable'
+import { CompareResultCard } from '../components/CompareResultCard'
 import { InferParamsPanel } from '../components/InferParamsPanel'
-import { MetricsBar } from '../components/MetricsBar'
 import { ModelPicker } from '../components/ModelPicker'
 import type { CompareResult, InferParams, Preset } from '../types'
 import { DEFAULT_INFER_PARAMS } from '../types'
@@ -103,38 +102,7 @@ export function ComparePage({ presets }: ComparePageProps) {
           {state === 'results' && (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((r) => (
-                <article
-                  key={r.model}
-                  className="flex flex-col gap-2 rounded-lg border p-3"
-                  style={{
-                    background: 'var(--panel)',
-                    borderColor: 'var(--panel-border)',
-                  }}
-                >
-                  <h4 className="truncate text-sm font-medium font-mono" style={{ fontFamily: 'var(--font-mono)' }}>
-                    {r.model}
-                  </h4>
-                  {r.error ? (
-                    <p className="text-xs" style={{ color: 'var(--danger)' }}>
-                      {r.error}
-                    </p>
-                  ) : (
-                    <>
-                      <MetricsBar
-                        inferenceMs={r.inference_ms}
-                        detectionCount={r.detections.length}
-                      />
-                      {r.annotated_jpeg_base64 && (
-                        <img
-                          src={`data:image/jpeg;base64,${r.annotated_jpeg_base64}`}
-                          alt={`${r.model} 注釈付き`}
-                          className="w-full rounded object-contain"
-                        />
-                      )}
-                      <DetectionTable detections={r.detections} />
-                    </>
-                  )}
-                </article>
+                <CompareResultCard key={r.model} result={r} sourceUrl={preview} />
               ))}
             </div>
           )}

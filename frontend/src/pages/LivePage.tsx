@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { liveWebSocketUrl, uploadLiveVideo } from '../api'
+import { ImageLightbox } from '../components/ImageLightbox'
 import { InferParamsPanel } from '../components/InferParamsPanel'
 import { LiveStreamParamsPanel } from '../components/LiveStreamParamsPanel'
 import { MetricsBar } from '../components/MetricsBar'
@@ -36,6 +37,7 @@ export function LivePage({ presets }: LivePageProps) {
   const [inferenceMs, setInferenceMs] = useState<number | null>(null)
   const [detectionCount, setDetectionCount] = useState(0)
   const [fps, setFps] = useState<number | null>(null)
+  const [lightbox, setLightbox] = useState(false)
 
   const wsRef = useRef<WebSocket | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
@@ -332,17 +334,36 @@ export function LivePage({ presets }: LivePageProps) {
             style={{ borderColor: 'var(--panel-border)', background: 'var(--panel)' }}
           >
             {frameSrc ? (
-              <img
-                src={frameSrc}
-                alt="ライブ注釈プレビュー"
-                className="mx-auto max-h-[420px] w-full rounded object-contain"
-              />
+              <button
+                type="button"
+                className="group relative mx-auto block w-full"
+                onClick={() => setLightbox(true)}
+                title="クリックで拡大"
+              >
+                <img
+                  src={frameSrc}
+                  alt="ライブ注釈プレビュー"
+                  className="mx-auto max-h-[420px] w-full rounded object-contain transition-opacity group-hover:opacity-90"
+                />
+                <span
+                  className="pointer-events-none absolute bottom-2 right-2 rounded px-2 py-0.5 text-[10px] opacity-80"
+                  style={{ background: 'rgba(15,20,25,0.75)', color: 'var(--text)' }}
+                >
+                  クリックで拡大
+                </span>
+              </button>
             ) : (
               <p className="text-center text-sm" style={{ color: 'var(--text-muted)' }}>
                 {busy ? 'フレーム待機中…' : '開始すると注釈付きフレームが表示されます。'}
               </p>
             )}
           </div>
+          <ImageLightbox
+            open={lightbox}
+            src={frameSrc}
+            title="ライブ注釈"
+            onClose={() => setLightbox(false)}
+          />
 
           <div className="flex flex-wrap items-center gap-3">
             <MetricsBar inferenceMs={inferenceMs} detectionCount={detectionCount} />
