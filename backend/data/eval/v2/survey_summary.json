@@ -1,0 +1,4534 @@
+{
+  "note": "video labels corrected; scene labels from scene_manifest; ski image 000000561958 excluded from lamp negatives because vehicles are visible; baseball 000000447187 remains a visual negative",
+  "models": [
+    {
+      "model": "LibreYOLO9t.pt",
+      "weight_mb": 8.2,
+      "latency_ms": 81.9,
+      "load_ms": 299.7,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.763,
+          "box_recall": 0.51,
+          "box_tp": 106,
+          "box_fp": 33,
+          "box_fn": 102,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "71/130",
+            "motorcycle": "14/35",
+            "truck": "11/30"
+          },
+          "coco_pos_hit": "34/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000410712.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 13,
+          "video_fn": 15,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 14,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            70,
+            75,
+            80,
+            85,
+            90,
+            195,
+            200,
+            210,
+            215,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.882,
+          "box_recall": 0.394,
+          "box_tp": 82,
+          "box_fp": 11,
+          "box_fn": 126,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "8/13",
+            "car": "54/130",
+            "motorcycle": "11/35",
+            "truck": "9/30"
+          },
+          "coco_pos_hit": "32/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "12/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000121242.jpg",
+            "000000410712.jpg",
+            "000000505942.jpg",
+            "000000139099.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 8,
+          "video_fn": 20,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            190,
+            195,
+            200,
+            210,
+            215,
+            220,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.904,
+          "box_recall": 0.317,
+          "box_tp": 66,
+          "box_fp": 7,
+          "box_fn": 142,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "7/13",
+            "car": "45/130",
+            "motorcycle": "7/35",
+            "truck": "7/30"
+          },
+          "coco_pos_hit": "26/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "9/16",
+            "motorcycle": "5/6",
+            "small": "4/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000178982.jpg",
+            "000000492077.jpg",
+            "000000121242.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000139099.jpg",
+            "000000490936.jpg",
+            "000000057597.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 6,
+          "video_fn": 22,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.95,
+          "box_recall": 0.274,
+          "box_tp": 57,
+          "box_fp": 3,
+          "box_fn": 151,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "5/13",
+            "car": "41/130",
+            "motorcycle": "6/35",
+            "truck": "5/30"
+          },
+          "coco_pos_hit": "22/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "8/16",
+            "motorcycle": "4/6",
+            "small": "4/8",
+            "truck": "2/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000495054.jpg",
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000178982.jpg",
+            "000000203389.jpg",
+            "000000492077.jpg",
+            "000000121242.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000139099.jpg",
+            "000000490936.jpg",
+            "000000057597.jpg",
+            "000000432898.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 5,
+          "video_fn": 23,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreYOLO9s.pt",
+      "weight_mb": 28.1,
+      "latency_ms": 136.8,
+      "load_ms": 341.4,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.809,
+          "box_recall": 0.611,
+          "box_tp": 127,
+          "box_fp": 30,
+          "box_fn": 81,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "83/130",
+            "motorcycle": "16/35",
+            "truck": "17/30"
+          },
+          "coco_pos_hit": "36/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000410712.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 21,
+          "video_fn": 7,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.895,
+          "box_recall": 0.534,
+          "box_tp": 111,
+          "box_fp": 13,
+          "box_fn": 97,
+          "class_mismatch": 4,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "76/130",
+            "motorcycle": "14/35",
+            "truck": "11/30"
+          },
+          "coco_pos_hit": "34/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "3/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 18,
+          "video_fn": 10,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            205,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.932,
+          "box_recall": 0.462,
+          "box_tp": 96,
+          "box_fp": 7,
+          "box_fn": 112,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "65/130",
+            "motorcycle": "13/35",
+            "truck": "8/30"
+          },
+          "coco_pos_hit": "31/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "12/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "2/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000495054.jpg",
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 18,
+          "video_fn": 10,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            205,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.963,
+          "box_recall": 0.375,
+          "box_tp": 78,
+          "box_fp": 3,
+          "box_fn": 130,
+          "class_mismatch": 2,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "50/130",
+            "motorcycle": "12/35",
+            "truck": "6/30"
+          },
+          "coco_pos_hit": "30/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "12/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "2/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000495054.jpg",
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 16,
+          "video_fn": 12,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            100,
+            105,
+            205,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreYOLO9m.pt",
+      "weight_mb": 77.2,
+      "latency_ms": 279.2,
+      "load_ms": 572.9,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.811,
+          "box_recall": 0.639,
+          "box_tp": 133,
+          "box_fp": 31,
+          "box_fn": 75,
+          "class_mismatch": 5,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "84/130",
+            "motorcycle": "21/35",
+            "truck": "17/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000505942.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "overhead_parking.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 24,
+          "video_fn": 4,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            320,
+            340
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.926,
+          "box_recall": 0.543,
+          "box_tp": 113,
+          "box_fp": 9,
+          "box_fn": 95,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "74/130",
+            "motorcycle": "19/35",
+            "truck": "10/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 22,
+          "video_fn": 6,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            75,
+            105,
+            320,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.937,
+          "box_recall": 0.5,
+          "box_tp": 104,
+          "box_fp": 7,
+          "box_fn": 104,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "67/130",
+            "motorcycle": "18/35",
+            "truck": "9/30"
+          },
+          "coco_pos_hit": "33/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000057597.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 22,
+          "video_fn": 6,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            75,
+            105,
+            320,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.958,
+          "box_recall": 0.438,
+          "box_tp": 91,
+          "box_fp": 4,
+          "box_fn": 117,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "9/13",
+            "car": "57/130",
+            "motorcycle": "16/35",
+            "truck": "9/30"
+          },
+          "coco_pos_hit": "31/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "11/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000057597.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 21,
+          "video_fn": 7,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            75,
+            105,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreYOLO9c.pt",
+      "weight_mb": 49.0,
+      "latency_ms": 300.2,
+      "load_ms": 391.8,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.819,
+          "box_recall": 0.654,
+          "box_tp": 136,
+          "box_fp": 30,
+          "box_fn": 72,
+          "class_mismatch": 12,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "87/130",
+            "motorcycle": "21/35",
+            "truck": "18/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 19,
+          "video_fn": 9,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            320
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.923,
+          "box_recall": 0.577,
+          "box_tp": 120,
+          "box_fp": 10,
+          "box_fn": 88,
+          "class_mismatch": 8,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "76/130",
+            "motorcycle": "20/35",
+            "truck": "14/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 18,
+          "video_fn": 10,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            320
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.938,
+          "box_recall": 0.51,
+          "box_tp": 106,
+          "box_fp": 7,
+          "box_fn": 102,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "66/130",
+            "motorcycle": "19/35",
+            "truck": "11/30"
+          },
+          "coco_pos_hit": "34/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000495054.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 17,
+          "video_fn": 11,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            190,
+            320
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.944,
+          "box_recall": 0.409,
+          "box_tp": 85,
+          "box_fp": 5,
+          "box_fn": 123,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "55/130",
+            "motorcycle": "13/35",
+            "truck": "7/30"
+          },
+          "coco_pos_hit": "32/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "3/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000495054.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 16,
+          "video_fn": 12,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            185,
+            190,
+            320
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreRFDETRn.pt",
+      "weight_mb": 116.4,
+      "latency_ms": 77.8,
+      "load_ms": 2095.5,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.505,
+          "box_recall": 0.697,
+          "box_tp": 145,
+          "box_fp": 142,
+          "box_fn": 63,
+          "class_mismatch": 13,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "88/130",
+            "motorcycle": "25/35",
+            "truck": "20/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.859,
+          "box_recall": 0.558,
+          "box_tp": 116,
+          "box_fp": 19,
+          "box_fn": 92,
+          "class_mismatch": 10,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "71/130",
+            "motorcycle": "17/35",
+            "truck": "16/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.951,
+          "box_recall": 0.466,
+          "box_tp": 97,
+          "box_fp": 5,
+          "box_fn": 111,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "58/130",
+            "motorcycle": "15/35",
+            "truck": "13/30"
+          },
+          "coco_pos_hit": "36/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000121242.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.988,
+          "box_recall": 0.409,
+          "box_tp": 85,
+          "box_fp": 1,
+          "box_fn": 123,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "9/13",
+            "car": "53/130",
+            "motorcycle": "14/35",
+            "truck": "9/30"
+          },
+          "coco_pos_hit": "33/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "5/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000121242.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 23,
+          "video_fn": 5,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            95,
+            105,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreRFDETRs.pt",
+      "weight_mb": 122.7,
+      "latency_ms": 142.4,
+      "load_ms": 927.0,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.528,
+          "box_recall": 0.774,
+          "box_tp": 161,
+          "box_fp": 144,
+          "box_fn": 47,
+          "class_mismatch": 11,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "101/130",
+            "motorcycle": "25/35",
+            "truck": "23/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.847,
+          "box_recall": 0.663,
+          "box_tp": 138,
+          "box_fp": 25,
+          "box_fn": 70,
+          "class_mismatch": 9,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "86/130",
+            "motorcycle": "20/35",
+            "truck": "20/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 24,
+          "video_fn": 4,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            105,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.926,
+          "box_recall": 0.601,
+          "box_tp": 125,
+          "box_fp": 10,
+          "box_fn": 83,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "79/130",
+            "motorcycle": "18/35",
+            "truck": "16/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 24,
+          "video_fn": 4,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            105,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.97,
+          "box_recall": 0.462,
+          "box_tp": 96,
+          "box_fp": 3,
+          "box_fn": 112,
+          "class_mismatch": 2,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "62/130",
+            "motorcycle": "17/35",
+            "truck": "7/30"
+          },
+          "coco_pos_hit": "33/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "3/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 23,
+          "video_fn": 5,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            100,
+            105,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreRFDETRm.pt",
+      "weight_mb": 128.7,
+      "latency_ms": 177.8,
+      "load_ms": 838.4,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.541,
+          "box_recall": 0.793,
+          "box_tp": 165,
+          "box_fp": 140,
+          "box_fn": 43,
+          "class_mismatch": 11,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "103/130",
+            "motorcycle": "27/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.848,
+          "box_recall": 0.668,
+          "box_tp": 139,
+          "box_fp": 25,
+          "box_fn": 69,
+          "class_mismatch": 8,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "87/130",
+            "motorcycle": "22/35",
+            "truck": "19/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 25,
+          "video_fn": 3,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.93,
+          "box_recall": 0.577,
+          "box_tp": 120,
+          "box_fp": 9,
+          "box_fn": 88,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "77/130",
+            "motorcycle": "17/35",
+            "truck": "15/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000410712.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 24,
+          "video_fn": 4,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            105,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.943,
+          "box_recall": 0.481,
+          "box_tp": 100,
+          "box_fp": 6,
+          "box_fn": 108,
+          "class_mismatch": 2,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "64/130",
+            "motorcycle": "15/35",
+            "truck": "10/30"
+          },
+          "coco_pos_hit": "33/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "3/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000121242.jpg",
+            "000000410712.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 23,
+          "video_fn": 5,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            105,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreRFDETRl.pt",
+      "weight_mb": 129.6,
+      "latency_ms": 278.2,
+      "load_ms": 912.5,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.57,
+          "box_recall": 0.817,
+          "box_tp": 170,
+          "box_fp": 128,
+          "box_fn": 38,
+          "class_mismatch": 9,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "105/130",
+            "motorcycle": "27/35",
+            "truck": "25/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.864,
+          "box_recall": 0.673,
+          "box_tp": 140,
+          "box_fp": 22,
+          "box_fn": 68,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "88/130",
+            "motorcycle": "23/35",
+            "truck": "18/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 25,
+          "video_fn": 3,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.912,
+          "box_recall": 0.601,
+          "box_tp": 125,
+          "box_fp": 12,
+          "box_fn": 83,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "80/130",
+            "motorcycle": "20/35",
+            "truck": "14/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000007386.jpg",
+            "000000410712.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 23,
+          "video_fn": 5,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            100,
+            105,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.938,
+          "box_recall": 0.505,
+          "box_tp": 105,
+          "box_fp": 7,
+          "box_fn": 103,
+          "class_mismatch": 1,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "69/130",
+            "motorcycle": "15/35",
+            "truck": "10/30"
+          },
+          "coco_pos_hit": "33/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "5/8",
+            "truck": "3/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000007386.jpg",
+            "000000101884.jpg",
+            "000000121242.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 21,
+          "video_fn": 7,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            95,
+            100,
+            105,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDFINEn.pt",
+      "weight_mb": 14.8,
+      "latency_ms": 67.6,
+      "load_ms": 160.1,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.248,
+          "box_recall": 0.736,
+          "box_tp": 153,
+          "box_fp": 464,
+          "box_fn": 55,
+          "class_mismatch": 16,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "95/130",
+            "motorcycle": "25/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "1/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 16,
+          "video_fn": 12,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            105,
+            210,
+            320,
+            325,
+            330,
+            335
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.578,
+          "box_recall": 0.606,
+          "box_tp": 126,
+          "box_fp": 92,
+          "box_fn": 82,
+          "class_mismatch": 11,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "80/130",
+            "motorcycle": "19/35",
+            "truck": "17/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "1/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 9,
+          "video_fn": 19,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            100,
+            105,
+            190,
+            200,
+            205,
+            210,
+            235,
+            320,
+            325,
+            330,
+            335,
+            340,
+            345
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.759,
+          "box_recall": 0.514,
+          "box_tp": 107,
+          "box_fp": 34,
+          "box_fn": 101,
+          "class_mismatch": 8,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "70/130",
+            "motorcycle": "17/35",
+            "truck": "10/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 7,
+          "video_fn": 21,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            190,
+            195,
+            200,
+            205,
+            210,
+            235,
+            320,
+            325,
+            330,
+            335,
+            340,
+            345
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.857,
+          "box_recall": 0.462,
+          "box_tp": 96,
+          "box_fp": 16,
+          "box_fn": 112,
+          "class_mismatch": 5,
+          "class_recall": {
+            "bus": "9/13",
+            "car": "64/130",
+            "motorcycle": "14/35",
+            "truck": "9/30"
+          },
+          "coco_pos_hit": "33/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000492077.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 5,
+          "video_fn": 23,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            235,
+            320,
+            325,
+            330,
+            335,
+            340,
+            345
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDFINEs.pt",
+      "weight_mb": 39.9,
+      "latency_ms": 123.7,
+      "load_ms": 305.7,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.276,
+          "box_recall": 0.856,
+          "box_tp": 178,
+          "box_fp": 468,
+          "box_fn": 30,
+          "class_mismatch": 17,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "109/130",
+            "motorcycle": "30/35",
+            "truck": "26/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "2/30",
+          "lamp_neg_fire_visual": "1/29",
+          "miss_pos": [
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [
+            {
+              "file": "000000447187.jpg",
+              "dets": [
+                [
+                  "car",
+                  0.269
+                ],
+                [
+                  "truck",
+                  0.267
+                ]
+              ]
+            }
+          ],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 22,
+          "video_fn": 6,
+          "video_fp": 1,
+          "video_tn": 47,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            105,
+            325,
+            330
+          ],
+          "video_false": [
+            350
+          ]
+        },
+        "0.4": {
+          "box_precision": 0.583,
+          "box_recall": 0.745,
+          "box_tp": 155,
+          "box_fp": 111,
+          "box_fn": 53,
+          "class_mismatch": 12,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "96/130",
+            "motorcycle": "24/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "1/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "7/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_highway_day.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 16,
+          "video_fn": 12,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            70,
+            75,
+            105,
+            185,
+            190,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.772,
+          "box_recall": 0.635,
+          "box_tp": 132,
+          "box_fp": 39,
+          "box_fn": 76,
+          "class_mismatch": 8,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "84/130",
+            "motorcycle": "22/35",
+            "truck": "15/30"
+          },
+          "coco_pos_hit": "34/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 13,
+          "video_fn": 15,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            70,
+            75,
+            105,
+            185,
+            190,
+            200,
+            205,
+            210,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.874,
+          "box_recall": 0.534,
+          "box_tp": 111,
+          "box_fp": 16,
+          "box_fn": 97,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "69/130",
+            "motorcycle": "19/35",
+            "truck": "13/30"
+          },
+          "coco_pos_hit": "34/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 11,
+          "video_fn": 17,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            70,
+            75,
+            80,
+            90,
+            105,
+            185,
+            190,
+            200,
+            205,
+            210,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDFINEm.pt",
+      "weight_mb": 75.5,
+      "latency_ms": 213.0,
+      "load_ms": 441.1,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.298,
+          "box_recall": 0.88,
+          "box_tp": 183,
+          "box_fp": 432,
+          "box_fn": 25,
+          "class_mismatch": 17,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "111/130",
+            "motorcycle": "33/35",
+            "truck": "26/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 23,
+          "video_fn": 5,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            105,
+            230,
+            320
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.602,
+          "box_recall": 0.779,
+          "box_tp": 162,
+          "box_fp": 107,
+          "box_fn": 46,
+          "class_mismatch": 14,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "102/130",
+            "motorcycle": "26/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "7/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_road_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 22,
+          "video_fn": 6,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            105,
+            230,
+            320,
+            335
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.786,
+          "box_recall": 0.688,
+          "box_tp": 143,
+          "box_fp": 39,
+          "box_fn": 65,
+          "class_mismatch": 9,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "91/130",
+            "motorcycle": "23/35",
+            "truck": "18/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 21,
+          "video_fn": 7,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            105,
+            230,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.881,
+          "box_recall": 0.606,
+          "box_tp": 126,
+          "box_fp": 17,
+          "box_fn": 82,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "83/130",
+            "motorcycle": "20/35",
+            "truck": "13/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 18,
+          "video_fn": 10,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 14,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            80,
+            95,
+            105,
+            185,
+            230,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDFINEl.pt",
+      "weight_mb": 120.2,
+      "latency_ms": 296.0,
+      "load_ms": 713.0,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.275,
+          "box_recall": 0.88,
+          "box_tp": 183,
+          "box_fp": 482,
+          "box_fn": 25,
+          "class_mismatch": 14,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "111/130",
+            "motorcycle": "32/35",
+            "truck": "28/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "1/30",
+          "lamp_neg_fire_visual": "1/29",
+          "miss_pos": [],
+          "visual_neg_fires": [
+            {
+              "file": "000000447187.jpg",
+              "dets": [
+                [
+                  "truck",
+                  0.322
+                ]
+              ]
+            }
+          ],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 27,
+          "video_fn": 1,
+          "video_fp": 48,
+          "video_tn": 0,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 2,
+          "gt_changes": 6,
+          "video_miss": [
+            320
+          ],
+          "video_false": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            110,
+            115,
+            120,
+            125,
+            130,
+            135,
+            140,
+            145,
+            150,
+            155,
+            160,
+            165,
+            170,
+            175,
+            180,
+            240,
+            245,
+            250,
+            255,
+            260,
+            265,
+            270,
+            275,
+            280,
+            285,
+            290,
+            295,
+            300,
+            305,
+            310,
+            315,
+            350,
+            355,
+            360,
+            365,
+            370,
+            375
+          ]
+        },
+        "0.4": {
+          "box_precision": 0.555,
+          "box_recall": 0.803,
+          "box_tp": 167,
+          "box_fp": 134,
+          "box_fn": 41,
+          "class_mismatch": 12,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "102/130",
+            "motorcycle": "28/35",
+            "truck": "25/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 27,
+          "video_fn": 1,
+          "video_fp": 45,
+          "video_tn": 3,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 7,
+          "gt_changes": 6,
+          "video_miss": [
+            320
+          ],
+          "video_false": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            40,
+            45,
+            50,
+            110,
+            115,
+            120,
+            125,
+            130,
+            135,
+            140,
+            145,
+            150,
+            155,
+            160,
+            165,
+            170,
+            175,
+            180,
+            240,
+            245,
+            250,
+            255,
+            260,
+            265,
+            270,
+            275,
+            280,
+            285,
+            290,
+            295,
+            300,
+            305,
+            310,
+            315,
+            355,
+            360,
+            365,
+            370,
+            375
+          ]
+        },
+        "0.5": {
+          "box_precision": 0.743,
+          "box_recall": 0.736,
+          "box_tp": 153,
+          "box_fp": 53,
+          "box_fn": 55,
+          "class_mismatch": 11,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "95/130",
+            "motorcycle": "24/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 18,
+          "video_tn": 30,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 21,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            320
+          ],
+          "video_false": [
+            115,
+            125,
+            130,
+            150,
+            155,
+            180,
+            240,
+            245,
+            250,
+            260,
+            285,
+            290,
+            295,
+            300,
+            305,
+            315,
+            360,
+            375
+          ]
+        },
+        "0.6": {
+          "box_precision": 0.908,
+          "box_recall": 0.663,
+          "box_tp": 138,
+          "box_fp": 14,
+          "box_fn": 70,
+          "class_mismatch": 9,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "87/130",
+            "motorcycle": "23/35",
+            "truck": "17/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 2,
+          "video_tn": 46,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            320
+          ],
+          "video_false": [
+            115,
+            315
+          ]
+        }
+      }
+    },
+    {
+      "model": "LibreDFINEx.pt",
+      "weight_mb": 240.5,
+      "latency_ms": 967.3,
+      "load_ms": 1683.8,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.283,
+          "box_recall": 0.904,
+          "box_tp": 188,
+          "box_fp": 477,
+          "box_fn": 20,
+          "class_mismatch": 13,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "118/130",
+            "motorcycle": "31/35",
+            "truck": "26/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 27,
+          "video_fn": 1,
+          "video_fp": 5,
+          "video_tn": 43,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55
+          ],
+          "video_false": [
+            180,
+            305,
+            315,
+            350,
+            360
+          ]
+        },
+        "0.4": {
+          "box_precision": 0.585,
+          "box_recall": 0.808,
+          "box_tp": 168,
+          "box_fp": 119,
+          "box_fn": 40,
+          "class_mismatch": 10,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "107/130",
+            "motorcycle": "25/35",
+            "truck": "23/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 27,
+          "video_fn": 1,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.762,
+          "box_recall": 0.74,
+          "box_tp": 154,
+          "box_fp": 48,
+          "box_fn": 54,
+          "class_mismatch": 9,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "96/130",
+            "motorcycle": "24/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_road_night.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.877,
+          "box_recall": 0.649,
+          "box_tp": 135,
+          "box_fp": 19,
+          "box_fn": 73,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "85/130",
+            "motorcycle": "23/35",
+            "truck": "16/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDEIMn.pt",
+      "weight_mb": 14.8,
+      "latency_ms": 67.7,
+      "load_ms": 165.5,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.42,
+          "box_recall": 0.678,
+          "box_tp": 141,
+          "box_fp": 195,
+          "box_fn": 67,
+          "class_mismatch": 13,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "88/130",
+            "motorcycle": "25/35",
+            "truck": "18/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000505942.jpg",
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "overhead_parking.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 17,
+          "video_fn": 11,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 16,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            80,
+            105,
+            190,
+            200,
+            205,
+            210,
+            320,
+            330,
+            340
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.716,
+          "box_recall": 0.534,
+          "box_tp": 111,
+          "box_fp": 44,
+          "box_fn": 97,
+          "class_mismatch": 7,
+          "class_recall": {
+            "bus": "8/13",
+            "car": "70/130",
+            "motorcycle": "19/35",
+            "truck": "14/30"
+          },
+          "coco_pos_hit": "34/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000492077.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 14,
+          "video_fn": 14,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            80,
+            105,
+            190,
+            200,
+            205,
+            210,
+            215,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.895,
+          "box_recall": 0.452,
+          "box_tp": 94,
+          "box_fp": 11,
+          "box_fn": 114,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "8/13",
+            "car": "60/130",
+            "motorcycle": "15/35",
+            "truck": "11/30"
+          },
+          "coco_pos_hit": "32/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "12/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000492077.jpg",
+            "000000121242.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 12,
+          "video_fn": 16,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            75,
+            80,
+            85,
+            105,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.963,
+          "box_recall": 0.375,
+          "box_tp": 78,
+          "box_fp": 3,
+          "box_fn": 130,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "8/13",
+            "car": "49/130",
+            "motorcycle": "13/35",
+            "truck": "8/30"
+          },
+          "coco_pos_hit": "29/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "10/16",
+            "motorcycle": "6/6",
+            "small": "5/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000492077.jpg",
+            "000000121242.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000006040.jpg",
+            "000000490936.jpg",
+            "000000432898.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "2/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 10,
+          "video_fn": 18,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            105,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDEIMs.pt",
+      "weight_mb": 39.9,
+      "latency_ms": 123.8,
+      "load_ms": 272.5,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.423,
+          "box_recall": 0.774,
+          "box_tp": 161,
+          "box_fp": 220,
+          "box_fn": 47,
+          "class_mismatch": 11,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "101/130",
+            "motorcycle": "26/35",
+            "truck": "21/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "1/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000505942.jpg",
+            "000000345361.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 12,
+          "video_fn": 16,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            95,
+            105,
+            185,
+            190,
+            200,
+            210,
+            215,
+            220,
+            320,
+            325
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.71,
+          "box_recall": 0.625,
+          "box_tp": 130,
+          "box_fp": 53,
+          "box_fn": 78,
+          "class_mismatch": 9,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "83/130",
+            "motorcycle": "22/35",
+            "truck": "14/30"
+          },
+          "coco_pos_hit": "36/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 6,
+          "video_fn": 22,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            225,
+            320,
+            325,
+            330,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.847,
+          "box_recall": 0.534,
+          "box_tp": 111,
+          "box_fp": 20,
+          "box_fn": 97,
+          "class_mismatch": 8,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "73/130",
+            "motorcycle": "17/35",
+            "truck": "11/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 6,
+          "video_fn": 22,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            225,
+            320,
+            325,
+            330,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.929,
+          "box_recall": 0.438,
+          "box_tp": 91,
+          "box_fp": 7,
+          "box_fn": 117,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "9/13",
+            "car": "59/130",
+            "motorcycle": "14/35",
+            "truck": "9/30"
+          },
+          "coco_pos_hit": "32/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "13/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "3/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000495054.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "overhead_parking.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 3,
+          "video_fn": 25,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            65,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            225,
+            230,
+            320,
+            325,
+            330,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDEIMm.pt",
+      "weight_mb": 75.5,
+      "latency_ms": 203.6,
+      "load_ms": 441.3,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.446,
+          "box_recall": 0.822,
+          "box_tp": 171,
+          "box_fp": 212,
+          "box_fn": 37,
+          "class_mismatch": 14,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "106/130",
+            "motorcycle": "28/35",
+            "truck": "24/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "1/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 20,
+          "video_fn": 8,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            105,
+            320,
+            340
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.774,
+          "box_recall": 0.726,
+          "box_tp": 151,
+          "box_fp": 44,
+          "box_fn": 57,
+          "class_mismatch": 11,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "94/130",
+            "motorcycle": "26/35",
+            "truck": "19/30"
+          },
+          "coco_pos_hit": "38/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "5/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 19,
+          "video_fn": 9,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            105,
+            320,
+            340
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.864,
+          "box_recall": 0.582,
+          "box_tp": 121,
+          "box_fp": 19,
+          "box_fn": 87,
+          "class_mismatch": 5,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "76/130",
+            "motorcycle": "18/35",
+            "truck": "16/30"
+          },
+          "coco_pos_hit": "36/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 17,
+          "video_fn": 11,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 12,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            65,
+            70,
+            75,
+            80,
+            85,
+            105,
+            210,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.938,
+          "box_recall": 0.505,
+          "box_tp": 105,
+          "box_fp": 7,
+          "box_fn": 103,
+          "class_mismatch": 3,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "68/130",
+            "motorcycle": "15/35",
+            "truck": "12/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000505942.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "3/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 16,
+          "video_fn": 12,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 10,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            105,
+            210,
+            320,
+            335,
+            340
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDEIMl.pt",
+      "weight_mb": 120.3,
+      "latency_ms": 292.1,
+      "load_ms": 655.1,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.411,
+          "box_recall": 0.827,
+          "box_tp": 172,
+          "box_fp": 247,
+          "box_fn": 36,
+          "class_mismatch": 13,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "107/130",
+            "motorcycle": "30/35",
+            "truck": "22/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "7/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 21,
+          "video_fn": 7,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            105,
+            320
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.729,
+          "box_recall": 0.712,
+          "box_tp": 148,
+          "box_fp": 55,
+          "box_fn": 60,
+          "class_mismatch": 10,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "94/130",
+            "motorcycle": "24/35",
+            "truck": "18/30"
+          },
+          "coco_pos_hit": "39/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "6/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 21,
+          "video_fn": 7,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            105,
+            320
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.846,
+          "box_recall": 0.635,
+          "box_tp": 132,
+          "box_fp": 24,
+          "box_fn": 76,
+          "class_mismatch": 10,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "83/130",
+            "motorcycle": "22/35",
+            "truck": "16/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 20,
+          "video_fn": 8,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            105,
+            320,
+            325
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.959,
+          "box_recall": 0.567,
+          "box_tp": 118,
+          "box_fp": 5,
+          "box_fn": 90,
+          "class_mismatch": 4,
+          "class_recall": {
+            "bus": "10/13",
+            "car": "76/130",
+            "motorcycle": "20/35",
+            "truck": "12/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "15/16",
+            "motorcycle": "6/6",
+            "small": "6/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000099054.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000538458.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_highway_day.jpg",
+            "empty_lot_night.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 20,
+          "video_fn": 8,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            75,
+            80,
+            85,
+            105,
+            320,
+            325
+          ],
+          "video_false": []
+        }
+      }
+    },
+    {
+      "model": "LibreDEIMx.pt",
+      "weight_mb": 240.5,
+      "latency_ms": 851.5,
+      "load_ms": 1275.3,
+      "metrics": {
+        "0.25": {
+          "box_precision": 0.399,
+          "box_recall": 0.865,
+          "box_tp": 180,
+          "box_fp": 271,
+          "box_fn": 28,
+          "class_mismatch": 10,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "113/130",
+            "motorcycle": "30/35",
+            "truck": "24/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 27,
+          "video_fn": 1,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55
+          ],
+          "video_false": []
+        },
+        "0.4": {
+          "box_precision": 0.751,
+          "box_recall": 0.755,
+          "box_tp": 157,
+          "box_fp": 52,
+          "box_fn": 51,
+          "class_mismatch": 6,
+          "class_recall": {
+            "bus": "13/13",
+            "car": "99/130",
+            "motorcycle": "24/35",
+            "truck": "21/30"
+          },
+          "coco_pos_hit": "40/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "16/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "6/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [],
+          "visual_neg_fires": [],
+          "scene_hit": "8/8",
+          "scene_fp": "0/2",
+          "scene_miss": [],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.5": {
+          "box_precision": 0.856,
+          "box_recall": 0.659,
+          "box_tp": 137,
+          "box_fp": 23,
+          "box_fn": 71,
+          "class_mismatch": 4,
+          "class_recall": {
+            "bus": "12/13",
+            "car": "88/130",
+            "motorcycle": "21/35",
+            "truck": "16/30"
+          },
+          "coco_pos_hit": "37/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "8/8",
+            "truck": "5/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000052412.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 26,
+          "video_fn": 2,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 6,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            105
+          ],
+          "video_false": []
+        },
+        "0.6": {
+          "box_precision": 0.95,
+          "box_recall": 0.553,
+          "box_tp": 115,
+          "box_fp": 6,
+          "box_fn": 93,
+          "class_mismatch": 4,
+          "class_recall": {
+            "bus": "11/13",
+            "car": "72/130",
+            "motorcycle": "18/35",
+            "truck": "14/30"
+          },
+          "coco_pos_hit": "35/40",
+          "coco_tag_hit": {
+            "bus": "4/4",
+            "car": "14/16",
+            "motorcycle": "6/6",
+            "small": "7/8",
+            "truck": "4/6"
+          },
+          "coco_neg_fire_annotation": "0/30",
+          "lamp_neg_fire_visual": "0/29",
+          "miss_pos": [
+            "000000007386.jpg",
+            "000000052412.jpg",
+            "000000410712.jpg",
+            "000000345361.jpg",
+            "000000163057.jpg"
+          ],
+          "visual_neg_fires": [],
+          "scene_hit": "4/8",
+          "scene_fp": "0/2",
+          "scene_miss": [
+            "aerial_highway.jpg",
+            "empty_road_night.jpg",
+            "empty_street_day.jpg",
+            "empty_highway_day.jpg"
+          ],
+          "scene_false": [],
+          "video_tp": 25,
+          "video_fn": 3,
+          "video_fp": 0,
+          "video_tn": 48,
+          "video_pos": 28,
+          "video_neg": 48,
+          "video_changes": 8,
+          "gt_changes": 6,
+          "video_miss": [
+            55,
+            70,
+            105
+          ],
+          "video_false": []
+        }
+      }
+    }
+  ]
+}

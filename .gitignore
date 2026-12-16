@@ -11,6 +11,8 @@ __pycache__/
 weights/
 *.pt
 backend/data/uploads/
+backend/data/eval/v2/coco/
+backend/data/eval/v2/survey_results.json
 
 .DS_Store
 *.log

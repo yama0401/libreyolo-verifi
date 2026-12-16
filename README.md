@@ -65,6 +65,12 @@ cd ../backend && uvicorn backend.app.main:app --host 127.0.0.1 --port 8765
 
 Open `http://127.0.0.1:8765`. The API and SPA share one origin (needed for Live WebSocket without the Vite proxy).
 
+## Vehicle lamp survey
+
+`backend/scripts/eval_vehicle_survey.py` runs the 18 LibreYOLO presets on the COCO subset, scene photos, and sample video in `backend/data/eval/v2/`. The lamp rule is: light only when the label is `car`, `truck`, `bus`, or `motorcycle` and confidence is at least the threshold. Baseline is conf 0.25, iou 0.45, default image size, CPU.
+
+`backend/scripts/eval_vehicle_operating_point.py` repeats the scene photos at imgsz 640, imgsz 1280, and iou 0.70. Compact scores are in `backend/data/eval/v2/survey_summary.json` and `operating_point.json`. COCO images and the full detection dump are downloaded or regenerated locally and are not committed.
+
 ## Tests
 
 ```bash

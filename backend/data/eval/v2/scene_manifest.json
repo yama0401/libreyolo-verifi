@@ -1,0 +1,62 @@
+[
+  {
+    "file": "dusk_traffic.jpg",
+    "condition": "夕方・逆光",
+    "vehicle_present": true,
+    "note": "夕暮れの道路。手前に車の後面と赤いテールランプ。"
+  },
+  {
+    "file": "aerial_highway.jpg",
+    "condition": "遠方・俯瞰",
+    "vehicle_present": true,
+    "note": "高速道路の空撮。車が小さく多数写る。"
+  },
+  {
+    "file": "overhead_parking.jpg",
+    "condition": "真上からの駐車",
+    "vehicle_present": true,
+    "note": "駐車場を真上から撮影。複数台。"
+  },
+  {
+    "file": "close_car.jpg",
+    "condition": "近距離・側面",
+    "vehicle_present": true,
+    "note": "青い乗用車の側面。見つけやすい正例。"
+  },
+  {
+    "file": "empty_road_night.jpg",
+    "condition": "夜の道路",
+    "vehicle_present": true,
+    "note": "夜の道路。遠方と右側に車が見える。"
+  },
+  {
+    "file": "empty_street_day.jpg",
+    "condition": "昼の街路",
+    "vehicle_present": true,
+    "note": "人通りの少ない街路。右側にトラック。"
+  },
+  {
+    "file": "empty_highway_day.jpg",
+    "condition": "昼の高速道路・遠方",
+    "vehicle_present": true,
+    "note": "ほぼ空の高速道路。地平線付近に小さな車。"
+  },
+  {
+    "file": "rain_no_vehicle.jpg",
+    "condition": "雨・車なし",
+    "vehicle_present": false,
+    "note": "雨粒と水面のみ。車は写っていない。"
+  },
+  {
+    "file": "empty_lot_night.jpg",
+    "condition": "夜の駐車場・右端に車",
+    "vehicle_present": true,
+    "note": "駐車場の大部分は空だが、右端に赤い車の一部が写っている。"
+  },
+  {
+    "file": "empty_lot_dark.jpg",
+    "condition": "暗い屋内駐車場・車なし",
+    "vehicle_present": false,
+    "note": "地下駐車場。車は写っていない。"
+  }
+]
