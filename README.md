@@ -71,6 +71,8 @@ Open `http://127.0.0.1:8765`. The API and SPA share one origin (needed for Live 
 
 `backend/scripts/eval_vehicle_operating_point.py` repeats the scene photos at imgsz 640, imgsz 1280, and iou 0.70. Compact scores are in `backend/data/eval/v2/survey_summary.json` and `operating_point.json`. COCO images and the full detection dump are downloaded or regenerated locally and are not committed.
 
+`backend/scripts/eval_vehicle_coco_map.py` measures vehicle-only COCO mAP (car / motorcycle / bus / truck) on a deterministic 500-image val2017 subset. Results land in `backend/data/eval/v2/vehicle_coco_map.json`.
+
 ## Tests
 
 ```bash
